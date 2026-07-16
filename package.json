@@ -1,0 +1,54 @@
+{
+  "name": "@majico-xyz/content-plan",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Majico content-plan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/majico-xyz/majico-content-plan.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.6"
+  },
+  "dependencies": {
+    "@majico-xyz/content-strategy": "^0.1.0",
+    "@majico-xyz/content-templates": "^0.1.0",
+    "@majico-xyz/llm": "^0.1.0",
+    "@majico-xyz/gtm": "^0.1.0",
+    "@majico-xyz/search": "^0.1.0"
+  }
+}
